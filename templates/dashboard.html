@@ -1,1 +1,62 @@
+{% extends "base.html" %}
+{% block page_title %}My Farm / Dashboard{% endblock %}
+{% block content %}
 
+<!-- Header Section -->
+<div class="mb-8">
+  <h1 class="text-2xl font-bold text-slate-800">Your Agricultural Command Center</h1>
+  <p class="text-slate-500">Manage your farm scans and track crop health history.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+  
+  <!-- Left Side: AI Scanner Upload -->
+  <div class="lg:col-span-1">
+    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 sticky top-8">
+      <div class="mb-5">
+        <h3 class="font-bold text-slate-800 text-lg">AI Leaf Diagnosis</h3>
+        <p class="text-xs text-slate-500">Upload a photo to detect diseases instantly.</p>
+      </div>
+      
+      <form action="/dashboard" method="POST" enctype="multipart/form-data" class="space-y-4">
+        <div class="border-2 border-dashed border-emerald-200 rounded-2xl p-6 text-center bg-emerald-50/50 hover:bg-emerald-50 transition-colors">
+          <input type="file" name="file" id="leaf_upload" class="hidden" onchange="updateFileName()">
+          <label for="leaf_upload" class="cursor-pointer">
+            <span class="text-4xl block mb-2">📸</span>
+            <span id="file_label" class="text-sm font-medium text-emerald-700">Click to upload leaf photo</span>
+          </label>
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-200 transition-all">
+          Start Scan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right Side: History Table -->
+  <div class="lg:col-span-2">
+    <div class="bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+      <div class="px-6 py-5 border-b border-slate-50 flex justify-between items-center">
+        <h3 class="font-bold text-slate-800">Recent Scans</h3>
+        <span class="text-xs font-semibold bg-blue-50 text-blue-600 px-2 py-1 rounded-lg">Last 30 Days</span>
+      </div>
+      
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead class="bg-slate-50/50">
+            <tr>
+              <th class="px-6 py-3 text-xs font-bold text-slate-400 uppercase">Date</th>
+              <th class="px-6 py-3 text-xs font-bold text-slate-400 uppercase">Disease Found</th>
+              <th class="px-6 py-3 text-xs font-bold text-slate-400 uppercase">Treatment</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-50">
+            {% for scan in scans %}
+            <tr class="hover:bg-slate-50/50 transition-colors">
+              <td class="px-6 py-4 text-sm font-medium text-slate-600">{{ scan.date }}</td>
+              <td class="px-6 py-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-600">
+                  {{ scan.disease or "Healthy" }}
+                </span>
+              </td>
+              <td class="px-6 py-4 text-xs text-slate-500 max-w-
