@@ -1,27 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}AgriAssist India{% endblock %}</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
-    .sidebar { width: 260px; transition: all 0.3s; }
-    .active-nav { background-color: #059669; color: white; }
-  </style>
-</head>
-<body class="flex min-h-screen">
+      <a href="{{ url_for('home') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition hover:bg-emerald-800 {{ 'active-nav' if request.endpoint == 'home' else '' }}">
+        <span class="text-lg">🏠</span> Home
+      </a>
+      <a href="{{ url_for('calendar_view') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition hover:bg-emerald-800 {{ 'active-nav' if request.endpoint == 'calendar_view' else '' }}">
+        <span class="text-lg">🗓️</span> Seasonal Calendar
+      </a>
+      <a href="{{ url_for('dashboard') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl transition hover:bg-emerald-800 {{ 'active-nav' if request.endpoint == 'dashboard' else '' }}">
+        <span class="text-lg">📊</span> My Farm Dashboard
+      </a>
+    </nav>
 
-  <!-- Sidebar -->
-  <aside class="sidebar bg-emerald-900 text-emerald-50 flex-col hidden md:flex">
-    <div class="p-6">
-      <h1 class="text-xl font-bold flex items-center gap-2">
-        <span class="text-2xl">🌱</span> AgriAssist
-      </h1>
-      <span class="text-[10px] bg-emerald-700 px-2 py-0.5 rounded-full uppercase tracking-widest mt-1">Indian Edition</span>
+    <div class="p-6 border-t border-emerald-800">
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('logout') }}" class="flex items-center gap-3 px-4 py-2 text-sm text-emerald-300 hover:text-white">
+           🚪 Logout
+        </a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="flex items-center gap-3 px-4 py-2 text-sm text-emerald-300 hover:text-white">
+           🔑 Login
+        </a>
+      {% endif %}
     </div>
+  </aside>
 
-    <nav class="flex-1 px-4 space-y-2 mt-4">
-      <a href="{{ url_for('home') }}" class="flex items-center gap-3 px-4 py
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col">
+    <!-- Top Header -->
+    <header class="bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center">
+      <h2 class="text-slate-500 font-medium text-sm capitalize">{% block page_title %}{% endblock %}</h2>
+      <div class="flex items-center gap-4">
+         <span class="text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">Rabi Season 2026</span>
+         {% if session.get('user_id') %}
+          <div class="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white font-bold text-xs">A</div>
+         {% endif %}
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <section class="p-8">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="mb-4 p-4 rounded-xl text-sm {% if category == 'error' %}bg-red-100 text-red-700 border border-red-200{% else %}bg-emerald-100 text-emerald-700 border border-emerald-200{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+
+</body>
+</html>
