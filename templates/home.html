@@ -1,4 +1,11 @@
 {% extends "base.html" %}
+{% block page_title %}Dashboard / Overview{% endblock %}
 {% block content %}
-<h1 class="text-4xl font-bold text-center mt-10">AgriAssist India 🌾</h1>
-{% endblock %}
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <!-- Stats Cards -->
+  <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+    <div class="flex items-center gap-4">
+      <div class="p-3 bg-emerald-100 rounded-lg text-2xl">🌱</div>
+      <div>
+        <p class="text-xs text-slate
