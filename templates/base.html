@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>AgriAssist</title>
+</head>
+<body class="bg-emerald-50 text-slate-800">
+    <nav class="bg-emerald-900 p-4 text-white flex justify-between">
+        <a href="/" class="font-bold text-xl">AgriAssist 🌾</a>
+        <div>
+            {% if session.get('user_id') %}
+            <a href="/dashboard" class="mr-4">Dashboard</a>
+            <a href="/logout">Logout</a>
+            {% else %}
+            <a href="/login" class="mr-4">Login</a>
+            <a href="/register">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+    <main class="container mx-auto p-6">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
