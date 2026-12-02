@@ -53,9 +53,32 @@
   </aside>
   {% endif %}
 
-  <!-- Main Content Body -->
-  <div class="flex-1 flex flex-col min-h-screen">
-    {% if not session.get('user_id') %}
-    <nav class="bg-emerald-900 text-white px-8 py-4 flex justify-between items-center shadow-md">
-      <a href="/" class="text-xl font-bold flex items-center gap-2"><span>🌾</span> AgriAssist India</a>
-      <
+       <div class="space-x-4 text-sm font-medium">
+        <a href="/login" class="hover:text-emerald-200">Sign In</a>
+        <a href="/register" class="bg-emerald-700 px-4 py-2 rounded-xl hover:bg-emerald-600 transition shadow-sm">Get Started</a>
+      </div>
+    </nav>
+    {% endif %}
+
+    <!-- Flashed Messages -->
+    <div class="p-6 md:p-10 flex-grow">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="mb-6 p-4 rounded-2xl text-sm font-medium {% if category == 'error' %}bg-red-50 text-red-700{% else %}bg-emerald-50 text-emerald-700{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-xs text-slate-400 mt-auto border-t border-slate-200">
+      <p>AgriAssist India — Empowering farmers with AI-driven tools 🇮🇳</p>
+    </footer>
+  </div>
+</body>
+</html>
