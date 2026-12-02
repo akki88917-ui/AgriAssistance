@@ -4,36 +4,46 @@
     <div class="flex justify-between items-center mb-8">
         <div>
             <h2 class="text-3xl font-bold text-emerald-900">Farmer Dashboard</h2>
-            <p class="text-slate-500">Scan leaves and manage your crop health reports.</p>
+            <p class="text-slate-500">Scan leaves and get instant disease solutions.</p>
         </div>
         <div class="bg-emerald-100 px-4 py-2 rounded-full text-emerald-700 font-bold text-sm">
-            Status: Active
+            Status: Active 🇮🇳
         </div>
     </div>
 
     <!-- AI Scan Section -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-        <div class="border-2 border-dashed border-emerald-200 rounded-3xl p-8 text-center bg-slate-50">
-            <h3 class="font-bold text-lg mb-4 text-emerald-800">📸 Start New AI Scan</h3>
+        <div class="border-2 border-dashed border-emerald-200 rounded-3xl p-8 text-center bg-slate-50 flex flex-col justify-center">
+            <h3 class="font-bold text-lg mb-4 text-emerald-800">📸 Upload Leaf Photo</h3>
             <form method="POST" enctype="multipart/form-data" class="space-y-4">
                 <input type="file" name="file" class="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer" required>
                 <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-2xl shadow-lg transition-all">
-                    Analyze Plant Health
+                    Analyze & Find Solution
                 </button>
             </form>
         </div>
 
-        <div class="flex flex-col justify-center p-8 bg-emerald-900 rounded-3xl text-white">
-            <h3 class="text-xl font-bold mb-2">Scan Results</h3>
-            {% if result %}
-                <div class="mt-4 p-4 bg-emerald-800 rounded-2xl border border-emerald-700">
-                    <p class="text-emerald-200 text-xs uppercase tracking-widest font-bold">Detection Found:</p>
-                    <p class="text-2xl font-black mt-1">{{ result }}</p>
-                </div>
-            {% else %}
-                <p class="text-emerald-300 opacity-60 italic">Waiting for leaf upload...</p>
-            {% endif %}
-        </div>
-    </div>
-</div>
-{% endblock %}
+        <!-- Results & Solution Area -->
+        <div class="flex flex-col justify-between p-8 bg-emerald-900 rounded-3xl text-white shadow-md">
+            <div>
+                <h3 class="text-xl font-bold mb-2 flex items-center gap-2"><span>🔍</span> Diagnosis Report</h3>
+                {% if result %}
+                    <div class="mt-4 p-4 bg-emerald-800 rounded-2xl border border-emerald-700">
+                        <p class="text-emerald-300 text-xs uppercase tracking-widest font-bold">Problem Detected:</p>
+                        <p class="text-xl font-black mt-1 text-amber-300">{{ result }}</p>
+                    </div>
+                    
+                    <!-- Dedicated Solution Area -->
+                    <div class="mt-4 p-4 bg-emerald-950 rounded-2xl border border-emerald-700">
+                        <p class="text-emerald-300 text-xs uppercase tracking-widest font-bold flex items-center gap-1"><span>💡</span> Recommended Solution:</p>
+                        <p class="text-sm mt-2 text-slate-100 leading-relaxed">{{ treatment }}</p>
+                    </div>
+                {% else %}
+                    <div class="mt-8 text-center py-10">
+                        <span class="text-4xl block mb-2 opacity-50">🌾</span>
+                        <p class="text-emerald-300 opacity-60 italic text-sm">Upload a leaf photo on the left to view the diagnosis and organic solutions here.</p>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="mt-6 pt-4 border-t border-emerald-800 text-xs text-emerald
