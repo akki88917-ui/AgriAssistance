@@ -1,41 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <title>{% block title %}AgriAssist India{% endblock %}</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+    <title>AgriAssist India 🌾</title>
 </head>
-<body class="bg-emerald-50 min-h-screen flex">
+<body class="bg-slate-100 flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-emerald-950 text-white p-6 flex flex-col justify-between shadow-xl hidden md:flex">
+        <div>
+            <h1 class="text-2xl font-bold mb-10 text-emerald-400 flex items-center gap-2"><span>🌾</span> AgriAssist</h1>
+            <nav class="space-y-2 text-emerald-100">
+                <a href="/" class="block px-4 py-3 rounded-xl hover:bg-emerald-900 transition">Home</a>
+                <a href="/dashboard" class="block px-4 py-3 rounded-xl hover:bg-emerald-900 transition">AI Scanner Dashboard</a>
+                <a href="/fertilizer" class="block px-4 py-3 rounded-xl hover:bg-emerald-900 transition">Fertilizer Calculator</a>
+                <a href="/calendar" class="block px-4 py-3 rounded-xl hover:bg-emerald-900 transition">Seasonal Calendar</a>
+            </nav>
+        </div>
+        <div class="border-t border-emerald-900 pt-4">
+            {% if session.get('user_id') %}
+                <p class="text-xs text-emerald-400 mb-2">Logged in as: <strong>{{ session.get('user_name') }}</strong></p>
+                <a href="/logout" class="block text-red-300 hover:text-red-100 text-sm">🚪 Logout</a>
+            {% else %}
+                <a href="/login" class="block text-emerald-300 hover:text-white text-sm">🔑 Login</a>
+            {% endif %}
+        </div>
+    </aside>
 
-  {% if session.get('user_id') %}
-  <aside class="w-64 bg-emerald-950 text-white p-6">
-    <h1 class="font-bold text-lg mb-8">AgriAssist</h1>
-    <nav class="space-y-4">
-      <a href="/dashboard" class="block py-2">Dashboard</a>
-      <a href="/calendar" class="block py-2">Calendar</a>
-      <a href="/logout" class="block py-2 text-emerald-400">Logout</a>
-    </nav>
-  </aside>
-  {% else %}
-  <nav class="bg-emerald-900 w-full text-white p-4 flex justify-between absolute top-0">
-    <a href="/" class="font-bold">AgriAssist India</a>
-    <div>
-      <a href="/login" class="mr-4">Login</a>
-      <a href="/register">Register</a>
-    </div>
-  </nav>
-  {% endif %}
+    <!-- Main Content Area -->
+    <main class="flex-1 p-8 overflow-y-auto">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-4 p-4 rounded-xl text-sm font-medium {% if category == 'error' %}bg-red-100 text-red-700{% else %}bg-emerald-100 text-emerald-700{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
 
-  <main class="flex-1 p-10">
-    {% with messages = get_flashed_messages() %}
-      {% if messages %}
-        {% for message in messages %}
-          <div class="bg-emerald-100 p-3 mb-4 rounded">{{ message }}</div>
-        {% endfor %}
-      {% endif %}
-    {% endwith %}
-
-    {% block content %}{% endblock %}
-  </main>
+        {% block content %}{% endblock %}
+    </main>
 </body>
 </html>
