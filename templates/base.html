@@ -18,7 +18,6 @@
   <!-- Sidebar Navigation for Logged-in Users -->
   <aside class="w-full md:w-64 bg-emerald-950 text-emerald-100 flex flex-col justify-between p-6 shadow-xl">
     <div>
-      <!-- Brand Logo -->
       <div class="flex items-center gap-3 mb-10 px-2">
         <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white text-xl shadow-md">🌾</div>
         <div>
@@ -27,7 +26,6 @@
         </div>
       </div>
 
-      <!-- Nav Links -->
       <nav class="space-y-1.5">
         <a href="/dashboard" class="sidebar-item flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm {% if request.path == '/dashboard' %}active bg-emerald-900 text-white{% else %}text-emerald-300{% endif %}">
           <span>📊</span> Dashboard
@@ -38,7 +36,6 @@
       </nav>
     </div>
 
-    <!-- User Footer Profile -->
     <div class="pt-6 border-t border-emerald-900">
       <div class="flex items-center justify-between px-2">
         <div class="flex items-center gap-3">
@@ -49,4 +46,17 @@
           </div>
         </div>
         <a href="/logout" class="text-emerald-400 hover:text-red-400 transition" title="Sign out">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 
+          🚪
+        </a>
+      </div>
+    </div>
+  </aside>
+  {% endif %}
+
+  <!-- Main Content Body -->
+  <div class="flex-1 flex flex-col min-h-screen">
+    {% if not session.get('user_id') %}
+    <nav class="bg-emerald-900 text-white px-8 py-4 flex justify-between items-center shadow-md">
+      <a href="/" class="text-xl font-bold flex items-center gap-2"><span>🌾</span> AgriAssist India</a>
+      <div class="space
+      
