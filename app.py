@@ -67,9 +67,42 @@ def fertilizer():
     advice = None
     if request.method == "POST":
         crop = request.form.get("crop")
-        advice = f"General advice for {crop}: Apply NPK 19:19:19 balance fertilizer."
-    return render_template("fertilizer.html", advice=advice)
+        soil = request.form.get("soil")
+        try:
+            area = float(request.form.get("area", 1))
+        except ValueError:
+            area = 1.0
+            
+        unit = request.form.get("unit", "Acres")
+        
+        # Convert Hectares to Acres if needed (1 Hectare = ~2.47 Acres)
+        acres = area * 2.47 if unit == "Hectares" else area
 
+        # Calculation logic for popular Indian crops (per Acre quantities)
+        if crop == "Rice (Paddy)":
+            urea = round(50 * acres, 1)
+            dap = round(30 * acres, 1)
+            mop = round(20 * acres, 1)
+            advice = f"For {area} {unit} ({acres:.1f} acres) of {crop} in {soil} soil: Apply <strong>{urea} kg Urea</strong>, <strong>{dap} kg DAP</strong>, and <strong>{mop} kg MOP</strong>. Split the Urea dose across planting, tillering, and flowering stages."
+        elif crop == "Wheat":
+            urea = round(45 * acres, 1)
+            dap = round(25 * acres, 1)
+            advice = f"For {area} {unit} of {crop} in {soil} soil: Apply <strong>{urea} kg Urea</strong> and <strong>{dap} kg DAP</strong>. Give the first irrigation and nitrogen dose at Crown Root Initiation (21 days)."
+        elif crop == "Cotton":
+            urea = round(60 * acres, 1)
+            npk = round(40 * acres, 1)
+            advice = f"For {area} {unit} of {crop}: Apply <strong>{urea} kg Urea</strong> and <strong>{npk} kg NPK Complex</strong>. Ensure micronutrients like Boron and Magnesium are sprayed if leaves turn reddish."
+        elif crop == "Tomato" or crop == "Potato":
+            urea = round(55 * acres, 1)
+            dap = round(35 * acres, 1)
+            potash = round(30 * acres, 1)
+            advice = f"For {area} {unit} of {crop}: Apply <strong>{urea} kg Urea</strong>, <strong>{dap} kg DAP</strong>, and <strong>{potash} kg Potash</strong> along with heavy organic farmyard manure (FYM)."
+        else:
+            urea = round(40 * acres, 1)
+            npk = round(30 * acres, 1)
+            advice = f"General recommendation for {area} {unit} of {crop}: Apply <strong>{urea} kg Urea</strong> and <strong>{npk} kg NPK 19:19:19</strong> combined with organic vermicompost."
+
+    return render_template("fertilizer.html", advice=advice)
 @app.route("/market")
 def market():
     if 'user_id' not in session: return redirect(url_for("login"))
