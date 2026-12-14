@@ -72,7 +72,20 @@ def fertilizer():
 
 @app.route("/market")
 def market():
-    data = [{"crop": "Wheat", "mandi": "Azadpur", "price": "2,250", "trend": "↑"}, {"crop": "Rice", "mandi": "Karnal", "price": "2,800", "trend": "↑"}]
+    if 'user_id' not in session: return redirect(url_for("login"))
+    
+    # Weekly market data with current vs last week prices (₹ per Quintal)
+    data = [
+        {"crop": "Wheat (गेहूं)", "mandi": "Azadpur, Delhi", "current_price": "2,250", "last_week": "2,200", "trend": "↑ +₹50"},
+        {"crop": "Rice / Paddy (धान)", "mandi": "Karnal, Haryana", "current_price": "2,850", "last_week": "2,830", "trend": "↑ +₹20"},
+        {"crop": "Onion (प्याज)", "mandi": "Lasalgaon, Nashik", "current_price": "3,100", "last_week": "2,980", "trend": "↑ +₹120"},
+        {"crop": "Tomato (टमाटर)", "mandi": "Kolar, Bangalore", "current_price": "1,800", "last_week": "1,830", "trend": "↓ -₹30"},
+        {"crop": "Potato (आलू)", "mandi": "Agra, Uttar Pradesh", "current_price": "1,500", "last_week": "1,490", "trend": "↑ +₹10"},
+        {"crop": "Soybean (सोयाबीन)", "mandi": "Indore, MP", "current_price": "4,600", "last_week": "4,555", "trend": "↑ +₹45"},
+        {"crop": "Cotton (कपास)", "mandi": "Rajkot, Gujarat", "current_price": "7,200", "last_week": "7,300", "trend": "↓ -₹100"},
+        {"crop": "Banana (केला)", "mandi": "Jalgaon, Maharashtra", "current_price": "2,400", "last_week": "2,350", "trend": "↑ +₹50"},
+        {"crop": "Apple (सेब)", "mandi": "Shimla, Himachal", "current_price": "8,500", "last_week": "8,350", "trend": "↑ +₹150"}
+    ]
     return render_template("market.html", market_data=data)
 
 @app.route("/calendar")
